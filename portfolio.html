@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Geoffrey — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --acid:  #c8ff00;
+      --hot:   #ff3c00;
+      --sky:   #0057ff;
+    }
+
+    [data-theme="light"], [data-theme="auto"] {
+      --bg:        #f4efe4;
+      --bg2:       #ece6d8;
+      --ink:       #0a0a0a;
+      --ink2:      #555;
+      --border:    #0a0a0a;
+      --card-bg:   #ffffff;
+      --nav-bg:    #f4efe4;
+    }
+
+    [data-theme="dark"] {
+      --bg:        #0d0d0d;
+      --bg2:       #181818;
+      --ink:       #f4efe4;
+      --ink2:      #aaa;
+      --border:    #f4efe4;
+      --card-bg:   #1a1a1a;
+      --nav-bg:    #0d0d0d;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      [data-theme="auto"] {
+        --bg:        #0d0d0d;
+        --bg2:       #181818;
+        --ink:       #f4efe4;
+        --ink2:      #aaa;
+        --border:    #f4efe4;
+        --card-bg:   #1a1a1a;
+        --nav-bg:    #0d0d0d;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      border-bottom: 2px solid var(--border);
+      position: sticky; top: 0;
+      background: var(--nav-bg);
+      z-index: 200;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .logo em {
+      font-style: normal;
+      background: var(--hot);
+      color: #fff;
+      padding: 0 5px 0 4px;
+      display: inline-block;
+      transform: skewX(-8deg);
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 2rem; }
+
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+
+    nav a {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--hot);
+      transition: width 0.2s;
+    }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+
+    .theme-toggle {
+      background: none;
+      border: 2px solid var(--border);
+      color: var(--ink);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .theme-toggle:hover {
+      background: var(--acid);
+      color: #000;
+      border-color: var(--acid);
+      transform: rotate(20deg);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 4rem 2.5rem 3rem;
+      border-bottom: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: end;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 9vw, 8.5rem);
+      line-height: 0.88;
+    }
+
+    .hero h1 .w1 { display: block; }
+    .hero h1 .w2 { display: block; color: var(--sky); }
+    .hero h1 .w3 {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2.5px var(--ink);
+    }
+
+    .hero-meta { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .hero-meta p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--ink2);
+      max-width: 360px;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--border);
+      padding: 0.4rem 1rem;
+      width: fit-content;
+    }
+
+    .avail-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--acid);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      padding: 1.25rem 2.5rem;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1.5px solid var(--border);
+      background: none;
+      color: var(--ink);
+      padding: 0.3rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .filter-btn.active {
+      background: var(--hot);
+      border-color: var(--hot);
+      color: #fff;
+    }
+
+    /* ── PORTFOLIO GRID ── */
+    .portfolio-section { padding: 2.5rem 2.5rem 4rem; }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5px;
+      border: 1.5px solid var(--border);
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.45s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* layout spans */
+    .span-8  { grid-column: span 8; }
+    .span-4  { grid-column: span 4; }
+    .span-6  { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      letter-spacing: 0.06em;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .project-thumb { transform: scale(1.03); }
+
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.15);
+      transition: background 0.3s;
+    }
+
+    .project-card:hover .thumb-overlay { background: rgba(0,0,0,0); }
+
+    .project-info {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .project-cat {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--hot);
+    }
+
+    .project-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .project-desc {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--ink2);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .ptag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      color: var(--ink2);
+    }
+
+    .project-year {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink2);
+      margin-top: 0.25rem;
+    }
+
+    /* hover reveal arrow */
+    .project-arrow {
+      position: absolute;
+      bottom: 1rem; right: 1rem;
+      width: 36px; height: 36px;
+      background: var(--acid);
+      color: #000;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      opacity: 0;
+      transform: translate(6px, 6px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover .project-arrow {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 0;
+    }
+
+    .about-cell {
+      padding: 2.5rem;
+      border-right: 2px solid var(--border);
+    }
+
+    .about-cell:last-child { border-right: none; }
+
+    .about-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--hot);
+      margin-bottom: 0.75rem;
+    }
+
+    .about-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .about-bio {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--ink2);
+    }
+
+    /* ── CONTACT ── */
+    .contact-strip {
+      padding: 3rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .contact-strip h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .contact-strip h2 span { color: var(--hot); }
+
+    .contact-btn {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 1rem 2.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .contact-btn:hover { background: var(--hot); color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 2px solid var(--border);
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink2);
+    }
+
+    .footer-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--acid);
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .span-8, .span-4, .span-6 { grid-column: span 12; }
+      .about-strip { grid-template-columns: 1fr; }
+      .about-cell { border-right: none; border-bottom: 2px solid var(--border); }
+      .contact-strip { flex-direction: column; gap: 2rem; text-align: center; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .hero { grid-template-columns: 1fr; padding: 2.5rem 1.25rem; gap: 2rem; }
+      .filter-bar { padding: 1rem 1.25rem; }
+      .portfolio-section { padding: 1.5rem 1.25rem 3rem; }
+      .contact-strip { padding: 2rem 1.25rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">G<em>eoffrey</em></a>
+    <div class="nav-right">
+      <ul>
+        <li><a href="index.html">Feed</a></li>
+        <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>
+      <span class="w1">Selected</span>
+      <span class="w2">Work</span>
+      <span class="w3">2020–2025</span>
+    </h1>
+    <div class="hero-meta">
+      <p>Digital designer focused on brand identity, interactive experiences, and typographic systems. Based wherever the work takes me.</p>
+      <div class="availability">
+        <span class="avail-dot"></span>
+        Available for projects
+      </div>
+    </div>
+  </section>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All Work</button>
+    <button class="filter-btn" data-filter="branding">Branding</button>
+    <button class="filter-btn" data-filter="digital">Digital</button>
+    <button class="filter-btn" data-filter="motion">Motion</button>
+    <button class="filter-btn" data-filter="print">Print</button>
+  </div>
+
+  <section class="portfolio-section">
+    <div class="portfolio-grid" id="portfolioGrid">
+
+      <!-- Project 1 — large -->
+      <div class="project-card span-8" data-cat="branding" style="animation-delay:0s">
+        <div class="project-thumb" style="background: linear-gradient(135deg, #ff3c00, #ff8c00);">
+          <div class="thumb-overlay"></div>
+          NOVA
+        </div>
+        <div class="project-info">
+          <span class="project-cat">Brand Identity</span>
+          <h3 class="project-title">Nova Records</h3>
+          <p class="project-desc">Complete visual identity for an independent electronic music label — logomark, colour system, sleeve templates and digital assets.</p>
+          <div class="project-tags">
+            <span class="ptag">Identity</span>
+            <span class="ptag">Typography</span>
+            <span class="ptag">Print</span>
+          </div>
+          <span class="project-year">2025</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <!-- Project 2 — small -->
+      <div class="project-card span-4" data-cat="digital" style="animation-delay:0.07s">
+        <div class="project-thumb" style="background: linear-gradient(135deg, #0057ff, #00c2ff); aspect-ratio:4/3;">
+          <div class="thumb-overlay"></div>
+          FLUX
+        </div>
+        <div class="project-info">
+          <span class="project-cat">Digital / UX</span>
+          <h3 class="project-title">Flux Dashboard</h3>
+          <p class="project-desc">Data visualisation UI for a SaaS analytics platform.</p>
+          <div class="project-tags">
+            <span class="ptag">UX Design</span>
+            <span class="ptag">UI</span>
+          </div>
+          <span class="project-year">2024</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <!-- Project 3 — half -->
+      <div class="project-card span-6" data-cat="motion" style="animation-delay:0.14s">
+        <div class="project-thumb" style="background: linear-gradient(135deg, #c8ff00, #00e5a0); aspect-ratio:4/3;">
+          <div class="thumb-overlay"></div>
+          <span style="color:#000">PULSE</span>
+        </div>
+        <div class="project-info">
+          <span class="project-cat">Motion</span>
+          <h3 class="project-title">Pulse Festival</h3>
+          <p class="project-desc">Motion identity system for a 3-day arts and technology festival including stings, title cards and social templates.</p>
+          <div class="project-tags">
+            <span class="ptag">Motion</span>
+            <span class="ptag">After Effects</span>
+            <span class="ptag">Identity</span>
+          </div>
+          <span class="project-year">2024</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <!-- Project 4 — half -->
+      <div class="project-card span-6" data-cat="print" style="animation-delay:0.21s">
+        <div class="project-thumb" style="background: linear-gradient(135deg, #7c3aff, #e040fb); aspect-ratio:4/3;">
+          <div class="thumb-overlay"></div>
+          ARCH
+        </div>
+        <div class="project-info">
+          <span class="project-cat">Print / Editorial</span>
+          <h3 class="project-title">Arch Magazine</h3>
+          <p class="project-desc">Editorial design and typographic system for a bi-annual architecture and culture publication.</p>
+          <div class="project-tags">
+            <span class="ptag">Editorial</span>
+            <span class="ptag">Typography</span>
+            <span class="ptag">InDesign</span>
+          </div>
+          <span class="project-year">2023</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <!-- Project 5 — small -->
+      <div class="project-card span-4" data-cat="branding" style="animation-delay:0.28s">
+        <div class="project-thumb" style="background: linear-gradient(135deg, #0a0a0a, #333); aspect-ratio:4/3;">
+          <div class="thumb-overlay"></div>
+          ONYX
+        </div>
+        <div class="project-info">
+          <span class="project-cat">Branding</span>
+          <h3 class="project-title">Onyx Coffee</h3>
+          <p class="project-desc">Minimal brand identity for a specialty roastery.</p>
+          <div class="project-tags">
+            <span class="ptag">Logo</span>
+            <span class="ptag">Packaging</span>
+          </div>
+          <span class="project-year">2023</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <!-- Project 6 — large -->
+      <div class="project-card span-8" data-cat="digital" style="animation-delay:0.35s">
+        <div class="project-thumb" style="background: linear-gradient(135deg, #ff3c00 0%, #c8ff00 100%);">
+          <div class="thumb-overlay"></div>
+          <span style="color:#000">TERRAIN</span>
+        </div>
+        <div class="project-info">
+          <span class="project-cat">Digital / Branding</span>
+          <h3 class="project-title">Terrain — Outdoor Collective</h3>
+          <p class="project-desc">Full brand and digital experience for an outdoor adventure community — identity, website, app UI and merchandise system.</p>
+          <div class="project-tags">
+            <span class="ptag">Identity</span>
+            <span class="ptag">Web Design</span>
+            <span class="ptag">App UI</span>
+            <span class="ptag">Merch</span>
+          </div>
+          <span class="project-year">2022</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About strip -->
+  <div class="about-strip">
+    <div class="about-cell">
+      <p class="about-label">Experience</p>
+      <p class="about-value">6+ Years</p>
+    </div>
+    <div class="about-cell">
+      <p class="about-label">About</p>
+      <p class="about-bio">I'm Geoffrey, a digital designer working at the intersection of brand, screen, and motion. I help ambitious studios and startups build identities that feel as good as they look. Currently open to new commissions.</p>
+    </div>
+    <div class="about-cell">
+      <p class="about-label">Disciplines</p>
+      <p class="about-value" style="font-size:1.2rem; line-height:1.5;">Brand · UX · Motion · Print</p>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact-strip">
+    <h2>Let's make<br>something <span>great.</span></h2>
+    <a href="mailto:hello@geoffrey.design" class="contact-btn">Get in touch →</a>
+  </div>
+
+  <footer>
+    <span><span class="footer-dot"></span>Geoffrey — Digital Design</span>
+    <span>© <span id="footerYear"></span> · All rights reserved</span>
+  </footer>
+
+  <script>
+    /* ── THEME ── */
+    const root = document.documentElement;
+    const btn  = document.getElementById('themeToggle');
+
+    function getEffectiveTheme() {
+      const t = root.getAttribute('data-theme');
+      if (t === 'auto') return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      return t;
+    }
+
+    function applyTheme(t) {
+      root.setAttribute('data-theme', t);
+      btn.textContent = getEffectiveTheme() === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('geoffrey-theme', t);
+    }
+
+    btn.addEventListener('click', () => {
+      applyTheme(getEffectiveTheme() === 'dark' ? 'light' : 'dark');
+    });
+
+    const saved = localStorage.getItem('geoffrey-theme');
+    applyTheme(saved || 'auto');
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if (root.getAttribute('data-theme') === 'auto') {
+        btn.textContent = getEffectiveTheme() === 'dark' ? '☀️' : '🌙';
+      }
+    });
+
+    /* ── YEAR ── */
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    /* ── FILTER ── */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(fb => {
+      fb.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        fb.classList.add('active');
+        const f = fb.dataset.filter;
+        cards.forEach(card => {
+          const match = f === 'all' || card.dataset.cat === f;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

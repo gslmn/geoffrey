@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Geoffrey — Digital Design</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --acid:  #c8ff00;
+      --hot:   #ff3c00;
+      --sky:   #0057ff;
+    }
+
+    [data-theme="light"], [data-theme="auto"] {
+      --bg:        #f4efe4;
+      --bg2:       #ece6d8;
+      --ink:       #0a0a0a;
+      --ink2:      #444;
+      --border:    #0a0a0a;
+      --card-bg:   #ffffff;
+      --nav-bg:    #f4efe4;
+    }
+
+    [data-theme="dark"] {
+      --bg:        #0d0d0d;
+      --bg2:       #181818;
+      --ink:       #f4efe4;
+      --ink2:      #aaa;
+      --border:    #f4efe4;
+      --card-bg:   #1a1a1a;
+      --nav-bg:    #0d0d0d;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      [data-theme="auto"] {
+        --bg:        #0d0d0d;
+        --bg2:       #181818;
+        --ink:       #f4efe4;
+        --ink2:      #aaa;
+        --border:    #f4efe4;
+        --card-bg:   #1a1a1a;
+        --nav-bg:    #0d0d0d;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* noise */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--nav-bg);
+      z-index: 200;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .logo em {
+      font-style: normal;
+      background: var(--hot);
+      color: #fff;
+      padding: 0 5px 0 4px;
+      display: inline-block;
+      transform: skewX(-8deg);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--hot);
+      transition: width 0.2s;
+    }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+
+    /* theme toggle */
+    .theme-toggle {
+      background: none;
+      border: 2px solid var(--border);
+      color: var(--ink);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .theme-toggle:hover {
+      background: var(--acid);
+      color: #000;
+      border-color: var(--acid);
+      transform: rotate(20deg);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 4rem 2.5rem 3rem;
+      border-bottom: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: end;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 9vw, 8.5rem);
+      line-height: 0.88;
+      letter-spacing: 0.01em;
+    }
+
+    .hero h1 .w1 { display: block; color: var(--ink); }
+    .hero h1 .w2 { display: block; color: var(--hot); }
+    .hero h1 .w3 {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2.5px var(--ink);
+    }
+
+    .hero-meta { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .hero-meta p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--ink2);
+      max-width: 360px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .tag {
+      border: 1.5px solid var(--border);
+      padding: 0.2rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      color: var(--ink);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tag:hover { background: var(--acid); border-color: var(--acid); color: #000; }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      border-bottom: 2px solid var(--border);
+      overflow: hidden;
+      background: var(--hot);
+      color: #fff;
+      padding: 0.55rem 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 3rem;
+      animation: ticker 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-track span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── NEWS FEED SECTION ── */
+    .feed-section {
+      padding: 3rem 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .section-title span {
+      color: var(--sky);
+    }
+
+    .refresh-btn {
+      background: var(--ink);
+      color: var(--bg);
+      border: none;
+      padding: 0.5rem 1.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .refresh-btn:hover { background: var(--sky); }
+    .refresh-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* news grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5px;
+      border: 1.5px solid var(--border);
+    }
+
+    .news-card {
+      background: var(--card-bg);
+      padding: 1.75rem;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .news-card:hover { background: var(--acid); color: #000; }
+    .news-card:hover .card-source,
+    .news-card:hover .card-date { color: #333; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-category {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--hot);
+    }
+
+    .news-card:hover .card-category { color: #000; }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .card-summary {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--ink2);
+      flex: 1;
+    }
+
+    .news-card:hover .card-summary { color: #333; }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .news-card:hover .card-footer { border-color: #333; }
+
+    .card-source { color: var(--sky); }
+    .news-card:hover .card-source { color: #000; }
+    .card-date { color: var(--ink2); }
+
+    /* loading skeleton */
+    .skeleton {
+      background: var(--bg2);
+      border-radius: 2px;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .skeleton-card {
+      background: var(--card-bg);
+      padding: 1.75rem;
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .sk-line { height: 10px; border-radius: 2px; }
+
+    /* error */
+    .feed-error {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--ink2);
+      font-size: 0.9rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 2px solid var(--border);
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink2);
+    }
+
+    .footer-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--acid);
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .hero { grid-template-columns: 1fr; padding: 2.5rem 1.25rem; gap: 2rem; }
+      .feed-section { padding: 2rem 1.25rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">G<em>eoffrey</em></a>
+    <div class="nav-right">
+      <ul>
+        <li><a href="index.html" class="active">Feed</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>
+      <span class="w1">Digital</span>
+      <span class="w2">Design</span>
+      <span class="w3">News</span>
+    </h1>
+    <div class="hero-meta">
+      <p>Fresh stories from the world of digital design, branding, UX, and visual culture — curated and summarised by AI, updated on demand.</p>
+      <div class="tags">
+        <span class="tag">Branding</span>
+        <span class="tag">UX & UI</span>
+        <span class="tag">Typography</span>
+        <span class="tag">Motion</span>
+        <span class="tag">Tools</span>
+        <span class="tag">Industry</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker">
+      <span>Digital Design News</span><span>·</span>
+      <span>Branding & Identity</span><span>·</span>
+      <span>UX Trends</span><span>·</span>
+      <span>Typography</span><span>·</span>
+      <span>Motion Design</span><span>·</span>
+      <span>AI in Design</span><span>·</span>
+      <span>Tools & Plugins</span><span>·</span>
+      <span>Visual Culture</span><span>·</span>
+      <span>Digital Design News</span><span>·</span>
+      <span>Branding & Identity</span><span>·</span>
+      <span>UX Trends</span><span>·</span>
+      <span>Typography</span><span>·</span>
+      <span>Motion Design</span><span>·</span>
+      <span>AI in Design</span><span>·</span>
+      <span>Tools & Plugins</span><span>·</span>
+      <span>Visual Culture</span><span>·</span>
+    </div>
+  </div>
+
+  <section class="feed-section">
+    <div class="section-header">
+      <h2 class="section-title">Latest <span>Stories</span></h2>
+      <button class="refresh-btn" id="refreshBtn">↻ Refresh Feed</button>
+    </div>
+    <div class="news-grid" id="newsGrid">
+      <!-- skeletons -->
+      ${Array(6).fill(0).map(() => `
+      <div class="skeleton-card">
+        <div class="sk-line skeleton" style="width:40%;"></div>
+        <div class="sk-line skeleton" style="width:90%;height:14px;"></div>
+        <div class="sk-line skeleton" style="width:75%;height:14px;"></div>
+        <div class="sk-line skeleton" style="width:95%;"></div>
+        <div class="sk-line skeleton" style="width:80%;"></div>
+        <div class="sk-line skeleton" style="width:60%;"></div>
+      </div>`).join('')}
+    </div>
+  </section>
+
+  <footer>
+    <span><span class="footer-dot"></span>Geoffrey — Digital Design</span>
+    <span>Feed powered by AI · <span id="footerDate"></span></span>
+  </footer>
+
+  <script>
+    /* ── THEME ── */
+    const root = document.documentElement;
+    const btn  = document.getElementById('themeToggle');
+    const ICONS = { light: '🌙', dark: '☀️', auto: '🌙' };
+
+    function getEffectiveTheme() {
+      const t = root.getAttribute('data-theme');
+      if (t === 'auto') return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      return t;
+    }
+
+    function applyTheme(t) {
+      root.setAttribute('data-theme', t);
+      btn.textContent = getEffectiveTheme() === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('geoffrey-theme', t);
+    }
+
+    btn.addEventListener('click', () => {
+      const cur = root.getAttribute('data-theme');
+      const eff = getEffectiveTheme();
+      applyTheme(eff === 'dark' ? 'light' : 'dark');
+    });
+
+    // restore saved preference
+    const saved = localStorage.getItem('geoffrey-theme');
+    applyTheme(saved || 'auto');
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if (root.getAttribute('data-theme') === 'auto') {
+        btn.textContent = getEffectiveTheme() === 'dark' ? '☀️' : '🌙';
+      }
+    });
+
+    /* ── DATE ── */
+    document.getElementById('footerDate').textContent = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+
+    /* ── NEWS FEED ── */
+    const grid = document.getElementById('newsGrid');
+    const refreshBtn = document.getElementById('refreshBtn');
+
+    const CATEGORIES = ['Branding', 'UX & UI', 'Typography', 'Motion', 'Tools', 'Industry', 'AI & Design', 'Visual Culture'];
+    const SOURCES = ['It\'s Nice That', 'Eye on Design', 'Creative Boom', 'Dezeen', 'Fonts In Use', 'Co.Design', 'Print Mag', 'Smashing Mag'];
+
+    function cardDelay(i) { return `animation-delay: ${i * 0.07}s`; }
+
+    function renderSkeletons() {
+      grid.innerHTML = Array(6).fill(0).map(() => `
+        <div class="skeleton-card">
+          <div class="sk-line skeleton" style="width:40%"></div>
+          <div class="sk-line skeleton" style="width:90%;height:14px"></div>
+          <div class="sk-line skeleton" style="width:75%;height:14px"></div>
+          <div class="sk-line skeleton" style="width:95%"></div>
+          <div class="sk-line skeleton" style="width:80%"></div>
+          <div class="sk-line skeleton" style="width:55%"></div>
+        </div>`).join('');
+    }
+
+    function daysAgo(n) {
+      if (n === 0) return 'Today';
+      if (n === 1) return 'Yesterday';
+      return `${n} days ago`;
+    }
+
+    async function fetchNews() {
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = '⏳ Loading…';
+      renderSkeletons();
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            system: `You are a digital design news curator. Return ONLY valid JSON — no markdown, no backticks, no explanation.
+Return an array of exactly 6 news story objects, each with:
+- title: string (compelling headline, max 12 words)
+- summary: string (2 sentence summary, max 40 words)
+- category: one of [Branding, UX & UI, Typography, Motion, Tools, Industry, AI & Design, Visual Culture]
+- source: one of [It's Nice That, Eye on Design, Creative Boom, Dezeen, Fonts In Use, Co.Design, Print Mag, Smashing Mag]
+- daysAgo: integer 0-7
+
+Make the stories realistic, current-feeling, and varied across categories.`,
+            messages: [{ role: 'user', content: 'Generate 6 digital design news stories for today.' }]
+          })
+        });
+
+        const data = await res.json();
+        const text = data.content.find(b => b.type === 'text')?.text || '[]';
+        const clean = text.replace(/```json|```/g, '').trim();
+        const stories = JSON.parse(clean);
+
+        grid.innerHTML = stories.map((s, i) => `
+          <article class="news-card" style="${cardDelay(i)}">
+            <div class="card-category">${s.category}</div>
+            <h3 class="card-title">${s.title}</h3>
+            <p class="card-summary">${s.summary}</p>
+            <div class="card-footer">
+              <span class="card-source">${s.source}</span>
+              <span class="card-date">${daysAgo(s.daysAgo)}</span>
+            </div>
+          </article>`).join('');
+
+      } catch (e) {
+        grid.innerHTML = `<div class="feed-error">
+          <p>Couldn't load stories right now.<br>Check your connection and try refreshing.</p>
+        </div>`;
+      }
+
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = '↻ Refresh Feed';
+    }
+
+    refreshBtn.addEventListener('click', fetchNews);
+    fetchNews();
+  </script>
+</body>
+</html>
